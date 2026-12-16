@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Axis 7</title>
+<meta name="claude:search" content="Axis 7 is a real estate, property management and architecture app. Track properties, tenants and rent, manage architecture projects with budgets and phases, track expenses and net profit, set a profile picture, attach property photos, sketch floor plans, issue rent receipts, and use mortgage, yield and construction cost calculators. Dark navy and gold design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#14110b;--mut:#6b6657;--line:#e2ddd0;--gold:#a9791c;--gold2:#c99a2e;--ok:#1f8a4c;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#141d30;--ink:#f1ede2;--mut:#8f97a8;--line:#24304a;--gold:#d4a73a;--gold2:#e8c25a;--ok:#3ecf7a;--bad:#ff6b5b}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#141d30;--ink:#f1ede2;--mut:#8f97a8;--line:#24304a;--gold:#d4a73a;--gold2:#e8c25a;--ok:#3ecf7a;--bad:#ff6b5b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
+.logo{font-weight:800;letter-spacing:.14em;font-size:20px}.logo b{color:var(--gold)}.sub{color:var(--mut);font-size:12px}
+main{max-width:760px;margin:auto;padding:8px 16px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.k{color:var(--mut);font-size:12px}.v{font-size:21px;font-weight:700;margin-top:2px}.v.g{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.t{font-weight:650}.m{color:var(--mut);font-size:13px}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.gd{color:var(--gold);border-color:var(--gold)}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px}
+.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1305;border:0;font-weight:700}
+.sm{padding:5px 10px;font-size:12px}.x{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{border:0;background:none;color:var(--mut);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-width:0}
+nav button span{font-size:19px}nav button.on{color:var(--gold);font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.open{display:flex}.sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow:auto}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.res{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.fab{position:fixed;right:16px;bottom:88px;z-index:6;box-shadow:0 6px 18px #0006}
+
+#splash{position:fixed;inset:0;background:#0b1220;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:99;transition:opacity .5s}#splash.hide{opacity:0}#splash .logo{font-size:38px;color:#f1ede2}#splash .sub{color:#8f97a8}
+</style></head><body>
+<div id="splash"><div class="logo">AXIS<b> 7</b></div><div class="sub">Real estate · Management · Architecture</div></div>
+<header><div><div class="logo">AXIS<b> 7</b></div><div class="sub">Real estate · Management · Architecture</div></div><div style="display:flex;gap:8px;align-items:center"><button id="av" onclick="prof()" style="width:40px;height:40px;border-radius:50%;padding:0;overflow:hidden;background:var(--card);border:1px solid var(--gold)"></button><button class="sm" id="th">◐</button></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="modal" id="md"><div class="sheet" id="sh"></div></div>
+<script>
+/* Axis 7 extras: smart insights, team, report, app card, splash, install */
+var deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;if(typeof tab!="undefined"&&tab=="home")render()});
+window.addEventListener("appinstalled",function(){deferredPrompt=null});
+(function(){var s=document.getElementById("splash");if(!s)return;setTimeout(function(){s.classList.add("hide");setTimeout(function(){s.remove()},600)},1300)})();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+function insights(){
+ if(!S.props.length&&!S.tenants.length&&!S.projects.length)return "";
+ var L=[],td=new Date().toISOString().slice(0,10),unpaid=S.tenants.filter(function(t){return !t.paid}),owed=unpaid.reduce(function(a,t){return a+ +t.rent},0);
+ if(unpaid.length)L.push(["bad","Rent outstanding",unpaid.length+" tenant"+(unpaid.length>1?"s":"")+" still owe "+N(owed)+" this month."]);
+ S.projects.forEach(function(p){var b=p.budget>0?p.spent/p.budget*100:0;
+  if(+p.spent>+p.budget&&p.budget>0)L.push(["bad","Over budget",p.name+" is "+N(p.spent-p.budget)+" over its budget."]);
+  else if(p.phase!="Completed"&&b-p.progress>15)L.push(["gd","Spending ahead of progress",p.name+": "+Math.round(b)+"% of budget used for "+p.progress+"% progress."])});
+ var vac=S.props.filter(function(p){return p.status=="Vacant"&&p.rent>0});
+ if(vac.length)L.push(["gd","Vacant property",vac.map(function(p){return p.name}).join(", ")+": "+N(vac.reduce(function(a,p){return a+ +p.rent},0))+" a month is waiting to be earned."]);
+ var ys=S.props.filter(function(p){return p.value>0&&p.rent>0}).map(function(p){return{n:p.name,y:p.rent*12/p.value*100}}).sort(function(a,b){return b.y-a.y});
+ if(ys.length){L.push(["ok","Best performer",ys[0].n+" earns a "+ys[0].y.toFixed(1)+"% gross yield a year."]);var w=ys[ys.length-1];if(ys.length>1&&w.y<5)L.push(["gd","Low yield",w.n+" earns only "+w.y.toFixed(1)+"%. Review its rent."])}
+ var od=(S.tasks||[]).filter(function(k){return !k.done&&k.due&&k.due<td});
+ if(od.length)L.push(["bad","Overdue tasks",od.length+" team task"+(od.length>1?"s are":" is")+" overdue."]);
+ var tag={bad:"Alert",gd:"Watch",ok:"Good"};
+ return '<h2>Smart insights</h2>'+L.map(function(x){return '<div class="card row"><div><div class="t">'+x[1]+'</div><div class="m">'+esc(x[2])+'</div></div><span class="pill '+x[0]+'">'+tag[x[0]]+'</span></div>'}).join("")+'<button class="pri" style="width:100%;margin-bottom:6px" onclick="report()">Share portfolio report</button>'}
+function team(){var T=S.team||[],K=S.tasks||[],h='<h2>Team ('+T.length+')</h2>';
+ if(!T.length)h+='<div class="card empty">Add the people you work with: managers, architects, agents.</div>';
+ T.forEach(function(m){var o=K.filter(function(k){return k.who==m.id&&!k.done}).length,ph=(m.phone||"").replace(/\D/g,"");
+  h+='<div class="card"><div style="display:flex;gap:10px;align-items:center"><div style="width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold)">'+esc(m.name.charAt(0).toUpperCase())+'</div><div><div class="t">'+esc(m.name)+'</div><div class="m">'+esc(m.role)+' · '+o+' open task'+(o==1?"":"s")+'</div></div></div><div style="margin-top:10px;text-align:right">'+(ph?'<a class="btn sm" style="text-decoration:none;color:var(--ink)" href="https://wa.me/'+ph+'" target="_blank" rel="noopener">WhatsApp</a> ':'')+'<button class="sm" onclick="editMem(\''+m.id+'\')">Edit</button> <button class="sm x" onclick="del(\'team\',\''+m.id+'\')">Delete</button></div></div>'});
+ h+='<h2>Tasks ('+K.filter(function(k){return !k.done}).length+' open)</h2>';
+ if(!K.length)h+='<div class="card empty">No tasks yet.</div>';
+ K.forEach(function(k){var w=T.find(function(m){return m.id==k.who});
+  h+='<div class="card row"><div><div class="t" style="'+(k.done?"text-decoration:line-through;opacity:.6":"")+'">'+esc(k.name)+'</div><div class="m">'+esc(w?w.name:"Unassigned")+(k.due?' · due '+esc(k.due):'')+'</div></div><span><button class="sm '+(k.done?"":"pri")+'" onclick="tick(\''+k.id+'\')">'+(k.done?"Undo":"Done")+'</button> <button class="sm x" onclick="del(\'tasks\',\''+k.id+'\')">✕</button></span></div>'});
+ return h+'<div class="row" style="justify-content:flex-start;gap:8px"><button class="sm" onclick="editMem()">+ Member</button><button class="sm" onclick="editTask()">+ Task</button></div>'}
+function editMem(id){var m=(S.team||[]).find(function(x){return x.id==id})||{};
+ form(id?"Edit member":"New team member",[["name","Full name","text"],["role","Role (e.g. Architect)","text"],["phone","WhatsApp number with country code","text"]],m,function(d){if(id)Object.assign(m,d);else{d.id=uid();(S.team=S.team||[]).push(d)}})}
+function editTask(){form("New task",[["name","Task","text"],["who","Assign to","sel2",(S.team||[]).map(function(m){return[m.id,m.name]})],["due","Due date","date"]],{},function(d){d.id=uid();d.done=false;(S.tasks=S.tasks||[]).push(d)})}
+function tick(id){var k=S.tasks.find(function(x){return x.id==id});k.done=!k.done;save();render()}
+function appcard(){var st=matchMedia("(display-mode: standalone)").matches;return '<h2>App</h2><div class="card"><div class="row"><div><div class="t">Axis 7 · v1.0</div><div class="m">Real estate · Management · Architecture</div></div>'+(deferredPrompt?'<button class="pri sm" onclick="installApp()">Install</button>':'<span class="pill ok">'+(st?"Installed":"Web")+'</span>')+'</div>'+(deferredPrompt||st?'':'<div class="m" style="margin-top:8px">To install: Chrome menu ⋮ then Install app.</div>')+'</div>'}
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}}
+
+</script>
+<script>
+var KEY="axis7.v1",S={props:[],tenants:[],projects:[]},tab="home",calc="mort";
+try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var N=function(n){return "₦"+Math.round(+n||0).toLocaleString("en-NG")};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+S.exp=S.exp||[];S.profile=S.profile||{};
+function home(){
+ var val=S.props.reduce(function(a,p){return a+ +p.value},0),occ=S.props.filter(function(p){return p.status=="Occupied"}).length;
+ var roll=S.tenants.reduce(function(a,t){return a+ +t.rent},0),paid=S.tenants.filter(function(t){return t.paid}).reduce(function(a,t){return a+ +t.rent},0);
+ var act=S.projects.filter(function(p){return p.phase!="Completed"}).length,bud=S.projects.reduce(function(a,p){return a+ +p.budget},0),sp=S.projects.reduce(function(a,p){return a+ +p.spent},0);
+ var pc=S.props.length?Math.round(occ/S.props.length*100):0,cp=roll?Math.round(paid/roll*100):0,bp=bud?Math.min(100,Math.round(sp/bud*100)):0;
+ var late=S.tenants.filter(function(t){return !t.paid});
+ var pf=S.profile||{},h=(pf.name?'<div class="t" style="font-size:18px;margin-top:6px">Welcome, '+esc(pf.name)+'</div><div class="m">'+esc(pf.biz||"")+'</div>':'<div class="card row"><span class="m">Add your name and picture</span><button class="sm" onclick="prof()">Set up profile</button></div>')+'<h2>Portfolio overview</h2><div class="grid"><div class="card"><div class="k">Portfolio value</div><div class="v g">'+N(val)+'</div></div><div class="card"><div class="k">Monthly rent roll</div><div class="v">'+N(roll)+'</div></div>'
+ +'<div class="card"><div class="k">Occupancy</div><div class="v">'+pc+'%</div><div class="bar"><i style="width:'+pc+'%"></i></div></div>'
+ +'<div class="card"><div class="k">Rent collected</div><div class="v">'+cp+'%</div><div class="bar"><i style="width:'+cp+'%"></i></div></div>'
+ +'<div class="card"><div class="k">Active projects</div><div class="v">'+act+'</div></div>'
+ +'<div class="card"><div class="k">Budget used</div><div class="v">'+bp+'%</div><div class="bar"><i style="width:'+bp+'%"></i></div></div></div>';
+ h+=insights()+'<h2>Rent awaiting payment</h2>';
+ h+=late.length?late.map(function(t){return '<div class="card row"><div><div class="t">'+esc(t.name)+'</div><div class="m">'+esc(propName(t.prop))+' · due day '+esc(t.due)+'</div></div><div class="t">'+N(t.rent)+'</div></div>'}).join(""):'<div class="card empty">'+(S.tenants.length?"All rent is collected. 🎉":"Add tenants to track rent.")+'</div>';
+ if(!S.props.length&&!S.tenants.length&&!S.projects.length)h+='<div class="card"><div class="t">Welcome to Axis 7</div><div class="m" style="margin:6px 0 12px">Start by adding a property, or load sample data to explore.</div><button class="pri" onclick="sample()">Load sample data</button></div>';
+ h+='<h2>Data</h2><div class="row"><button class="sm" onclick="exp()">Export backup</button><button class="sm x" onclick="wipe()">Clear all data</button></div>';return h}
+function props(){
+ var h='<h2>Properties ('+S.props.length+')</h2>';
+ if(!S.props.length)h+='<div class="card empty">No properties yet. Tap + to add one.</div>';
+ S.props.forEach(function(p){var y=p.value>0?(p.rent*12/p.value*100).toFixed(1):"0";
+  h+='<div class="card">'+(p.img?'<img src="'+p.img+'" style="width:100%;border-radius:10px;margin-bottom:10px;max-height:200px;object-fit:cover">':'')+(p.plan?'<img src="'+p.plan+'" style="width:100%;border-radius:10px;margin-bottom:10px;background:#fff">':'')+'<div class="row"><div><div class="t">'+esc(p.name)+'</div><div class="m">'+esc(p.addr)+' · '+esc(p.type)+'</div></div><span class="pill '+(p.status=="Occupied"?"ok":p.status=="Vacant"?"bad":"gd")+'">'+esc(p.status)+'</span></div>'
+  +'<div class="grid" style="margin-top:10px"><div><div class="k">Value</div><div class="t">'+N(p.value)+'</div></div><div><div class="k">Rent / month</div><div class="t">'+N(p.rent)+'</div></div></div>'
+  +'<div class="row" style="margin-top:10px"><span class="m">Gross yield '+y+'%</span><span><button class="sm" onclick="photo(\''+p.id+'\')">📷</button> <button class="sm" onclick="sketch(\''+p.id+'\')">✎ Plan</button> <button class="sm" onclick="editProp(\''+p.id+'\')">Edit</button> <button class="sm x" onclick="del(\'props\',\''+p.id+'\')">Delete</button></span></div></div>'});
+ return h+'<button class="pri fab" onclick="editProp()">+ Property</button>'}
+function editProp(id){var p=S.props.find(function(x){return x.id==id})||{};
+ form(id?"Edit property":"New property",[["name","Name","text"],["addr","Address / location","text"],["type","Type","sel",["House","Apartment","Land","Commercial","Estate"]],["value","Market value (₦)","number"],["rent","Rent per month (₦)","number"],["status","Status","sel",["Occupied","Vacant","Under construction"]]],p,function(d){if(id)Object.assign(p,d);else{d.id=uid();S.props.push(d)}})}
+function ten(){
+ var h='<h2>Tenants ('+S.tenants.length+')</h2>';
+ if(S.tenants.length)h+='<div class="row" style="margin-bottom:10px"><span class="m">Start a new month</span><button class="sm" onclick="newMonth()">Reset payments</button></div>';
+ if(!S.tenants.length)h+='<div class="card empty">No tenants yet. Tap + to add one.</div>';
+ S.tenants.forEach(function(t){h+='<div class="card"><div class="row"><div><div class="t">'+esc(t.name)+'</div><div class="m">'+esc(propName(t.prop))+' · '+esc(t.phone||"no phone")+'</div></div><div class="t">'+N(t.rent)+'</div></div>'
+  +'<div class="row" style="margin-top:10px"><button class="sm '+(t.paid?"":"pri")+'" onclick="pay(\''+t.id+'\')">'+(t.paid?"✓ Paid":"Mark paid")+'</button>'+(t.paid?' <button class="sm" onclick="rcpt(\''+t.id+'\')">Receipt</button>':'')+'<span><span class="m">Due day '+esc(t.due)+'</span> <button class="sm" onclick="editTen(\''+t.id+'\')">Edit</button> <button class="sm x" onclick="del(\'tenants\',\''+t.id+'\')">✕</button></span></div></div>'});
+ return h+'<button class="pri fab" onclick="editTen()">+ Tenant</button>'}
+function editTen(id){var t=S.tenants.find(function(x){return x.id==id})||{};
+ var opts=S.props.map(function(p){return[p.id,p.name]});
+ form(id?"Edit tenant":"New tenant",[["name","Full name","text"],["phone","Phone","text"],["prop","Property","sel2",opts],["rent","Rent per month (₦)","number"],["due","Rent due day (1-31)","number"]],t,function(d){if(id)Object.assign(t,d);else{d.id=uid();d.paid=false;S.tenants.push(d)}})}
+function pay(id){var t=S.tenants.find(function(x){return x.id==id});t.paid=!t.paid;save();render();if(t.paid)rcpt(id)}
+function newMonth(){S.tenants.forEach(function(t){t.paid=false});save();render()}
+function proj(){
+ var h='<h2>Architecture projects ('+S.projects.length+')</h2>';
+ if(!S.projects.length)h+='<div class="card empty">No projects yet. Tap + to add one.</div>';
+ S.projects.forEach(function(p){var b=p.budget>0?Math.min(100,Math.round(p.spent/p.budget*100)):0,over=+p.spent>+p.budget&&p.budget>0;
+  h+='<div class="card"><div class="row"><div><div class="t">'+esc(p.name)+'</div><div class="m">Client: '+esc(p.client||"—")+'</div></div><span class="pill gd">'+esc(p.phase)+'</span></div>'
+  +'<div class="m" style="margin-top:10px">Progress '+p.progress+'%</div><div class="bar"><i style="width:'+p.progress+'%"></i></div>'
+  +'<div class="row m" style="margin-top:10px"><span>Spent '+N(p.spent)+' of '+N(p.budget)+'</span><span class="'+(over?"x":"")+'">'+(over?"Over budget":b+"%")+'</span></div>'
+  +'<div style="margin-top:10px;text-align:right"><button class="sm" onclick="editProj(\''+p.id+'\')">Update</button> <button class="sm x" onclick="del(\'projects\',\''+p.id+'\')">Delete</button></div></div>'});
+ return h+'<button class="pri fab" onclick="editProj()">+ Project</button>'}
+function editProj(id){var p=S.projects.find(function(x){return x.id==id})||{};
+ form(id?"Update project":"New project",[["name","Project name","text"],["client","Client","text"],["phase","Phase","sel",["Concept","Schematic design","Permits","Construction","Finishing","Completed"]],["progress","Progress (0-100)","number"],["budget","Budget (₦)","number"],["spent","Spent so far (₦)","number"]],p,function(d){d.progress=Math.max(0,Math.min(100,+d.progress||0));if(id)Object.assign(p,d);else{d.id=uid();S.projects.push(d)}})}
+function tools(){
+ var c=[["mort","Mortgage"],["roi","Yield / ROI"],["cost","Build cost"],["area","Area"]];
+ var h='<h2>Calculators</h2><div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px">'+c.map(function(x){return '<button class="sm '+(calc==x[0]?"pri":"")+'" onclick="calc=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join("")+'</div><div class="card">';
+ var f={mort:[["a","Property price (₦)",50000000],["b","Deposit (%)",20],["c","Interest rate (% / year)",18],["d","Term (years)",20]],
+ roi:[["a","Purchase price (₦)",30000000],["b","Annual rent (₦)",3000000],["c","Annual costs (₦)",400000],["d","Expected growth (% / year)",8]],
+ cost:[["a","Floor area (m²)",150],["b","Cost per m² (₦)",350000],["c","Contingency (%)",10],["d","Professional fees (%)",8]],
+ area:[["a","Length (m)",25],["b","Width (m)",18],["c","Price per m² of land (₦)",15000],["d","Setback each side (m)",3]]}[calc];
+ f.forEach(function(x){h+='<label>'+x[1]+'</label><input id="c'+x[0]+'" type="number" inputmode="decimal" value="'+x[2]+'" oninput="calcRun()">'});
+ return h+'<div class="res" id="cr"></div></div>'}
+function calcRun(){var g=function(i){return +($("c"+i)||{}).value||0},o="";
+ if(calc=="mort"){var P=g("a")*(1-g("b")/100),r=g("c")/1200,n=g("d")*12,m=r?P*r/(1-Math.pow(1+r,-n)):P/(n||1);
+  o='<div class="k">Monthly repayment</div><div class="v g">'+N(m)+'</div><div class="m">Loan '+N(P)+' · total interest '+N(m*n-P)+'</div>'}
+ else if(calc=="roi"){var net=g("b")-g("c"),gy=g("a")?g("b")/g("a")*100:0,ny=g("a")?net/g("a")*100:0,f5=g("a")*Math.pow(1+g("d")/100,5);
+  o='<div class="k">Net yield</div><div class="v g">'+ny.toFixed(2)+'%</div><div class="m">Gross yield '+gy.toFixed(2)+'% · net income '+N(net)+'/yr<br>Est. value in 5 years '+N(f5)+' · payback ≈ '+(net>0?(g("a")/net).toFixed(1):"∞")+' yrs</div>'}
+ else if(calc=="cost"){var b=g("a")*g("b"),cn=b*g("c")/100,fe=b*g("d")/100;
+  o='<div class="k">Total project cost</div><div class="v g">'+N(b+cn+fe)+'</div><div class="m">Construction '+N(b)+' · contingency '+N(cn)+' · fees '+N(fe)+'</div>'}
+ else{var L=g("a"),W=g("b"),s=g("d"),tot=L*W,bu=Math.max(0,L-2*s)*Math.max(0,W-2*s);
+  o='<div class="k">Plot area</div><div class="v g">'+tot.toLocaleString()+' m²</div><div class="m">Land value '+N(tot*g("c"))+'<br>Buildable footprint after setbacks '+bu.toLocaleString()+' m² ('+(tot?Math.round(bu/tot*100):0)+'%)</div>'}
+ if($("cr"))$("cr").innerHTML=o}
+function rcpt(id){var t=S.tenants.find(function(x){return x.id==id}),d=new Date(),no="AX7-"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+"-"+id.slice(-4).toUpperCase();
+ var tx="AXIS 7 · RENT RECEIPT\nReceipt no: "+no+"\nDate: "+d.toLocaleDateString("en-GB")+"\nReceived from: "+t.name+"\nProperty: "+propName(t.prop)+"\nPeriod: "+d.toLocaleString("en-GB",{month:"long",year:"numeric"})+"\nAmount paid: "+N(t.rent)+"\nStatus: PAID";
+ $("sh").innerHTML='<div class="t" style="font-size:18px">Rent receipt</div><pre class="res" style="white-space:pre-wrap;font:14px/1.6 ui-monospace,monospace">'+esc(tx)+'</pre><div class="row" style="margin-top:14px"><button onclick="closeM()">Close</button><button class="pri" id="rs">Share</button></div>';
+ $("md").classList.add("open");
+ $("rs").onclick=function(){if(navigator.share){navigator.share({text:tx}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){$("rs").textContent="Copied"},function(){$("rs").textContent="Select text to copy"})}}}
+function photo(id){var i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=function(){var f=i.files[0];if(!f)return;var im=new Image();im.onload=function(){var s=Math.min(1,800/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.props.find(function(x){return x.id==id}).img=c.toDataURL("image/jpeg",.7);save();render()};im.src=URL.createObjectURL(f)};i.click()}
+function sketch(id){var p=S.props.find(function(x){return x.id==id});
+ $("sh").innerHTML='<div class="t" style="font-size:18px">Floor plan · '+esc(p.name)+'</div><div class="m">Draw with your finger. Saving replaces any earlier plan.</div><canvas id="cv" width="640" height="440" style="width:100%;touch-action:none;border-radius:10px;margin-top:10px;background:#fff"></canvas><div class="row" style="margin-top:14px"><button onclick="closeM()">Cancel</button><button id="cu">Undo</button><button id="cc">Clear</button><button class="pri" id="cs">Save</button></div>';
+ $("md").classList.add("open");
+ var cv=$("cv"),x=cv.getContext("2d"),H=[],cur=null;
+ function bg(){x.fillStyle="#fff";x.fillRect(0,0,640,440);x.strokeStyle="#e5e1d4";x.lineWidth=1;for(var i=0;i<=640;i+=20){x.beginPath();x.moveTo(i,0);x.lineTo(i,440);x.stroke()}for(var j=0;j<=440;j+=20){x.beginPath();x.moveTo(0,j);x.lineTo(640,j);x.stroke()}}
+ function draw(){bg();x.strokeStyle="#14110b";x.lineWidth=4;x.lineCap="round";x.lineJoin="round";H.forEach(function(s){x.beginPath();s.forEach(function(q,k){k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});if(s.length==1)x.lineTo(s[0][0]+.1,s[0][1]);x.stroke()})}
+ function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*440/r.height]}
+ cv.onpointerdown=function(e){cur=[pt(e)];H.push(cur);cv.setPointerCapture(e.pointerId);draw()};
+ cv.onpointermove=function(e){if(cur){cur.push(pt(e));draw()}};
+ cv.onpointerup=function(){cur=null};
+ $("cu").onclick=function(){H.pop();draw()};$("cc").onclick=function(){H=[];draw()};
+ $("cs").onclick=function(){p.plan=cv.toDataURL("image/jpeg",.85);save();closeM();render()};
+ draw()}
+function av(){var p=S.profile||{},b=$("av");b.innerHTML=p.img?'<img src="'+p.img+'" style="width:100%;height:100%;object-fit:cover">':(p.name?'<b style="color:var(--gold);font-size:17px">'+esc(p.name.charAt(0).toUpperCase())+'</b>':'👤')}
+function prof(){var p=S.profile||(S.profile={}),tmp=p.img||"";
+ $("sh").innerHTML='<div class="t" style="font-size:18px">Your profile</div><div style="text-align:center;margin:14px 0"><div id="pv" style="width:96px;height:96px;border-radius:50%;margin:auto;overflow:hidden;background:var(--bg);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:40px">'+(tmp?'<img src="'+tmp+'" style="width:100%;height:100%;object-fit:cover">':'👤')+'</div><button class="sm" id="pp" style="margin-top:10px">Choose picture</button></div><label>Your name</label><input id="pn" value="'+esc(p.name||"")+'"><label>Business / agency name</label><input id="pb" value="'+esc(p.biz||"")+'"><div class="row" style="margin-top:18px"><button onclick="closeM()">Cancel</button><button class="pri" id="ps">Save</button></div>';
+ $("md").classList.add("open");
+ $("pp").onclick=function(){var i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=function(){var f=i.files[0];if(!f)return;var im=new Image();im.onload=function(){var s=256/Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=256;var w=im.width*s,h=im.height*s;c.getContext("2d").drawImage(im,(256-w)/2,(256-h)/2,w,h);tmp=c.toDataURL("image/jpeg",.8);$("pv").innerHTML='<img src="'+tmp+'" style="width:100%;height:100%;object-fit:cover">'};im.src=URL.createObjectURL(f)};i.click()};
+ $("ps").onclick=function(){p.name=$("pn").value.trim();p.biz=$("pb").value.trim();p.img=tmp;save();closeM();render()}}
+
+function txtModal(title,tx){$("sh").innerHTML='<div class="t" style="font-size:18px">'+title+'</div><pre class="res" style="white-space:pre-wrap;font:14px/1.6 ui-monospace,monospace">'+esc(tx)+'</pre><div class="row" style="margin-top:14px"><button onclick="closeM()">Close</button><button class="pri" id="rs">Share</button></div>';$("md").classList.add("open");$("rs").onclick=function(){if(navigator.share){navigator.share({text:tx}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){$("rs").textContent="Copied"},function(){})}}}
+function money(){S.exp=S.exp||[];
+ var inc=S.tenants.filter(function(t){return t.paid}).reduce(function(a,t){return a+ +t.rent},0),ex=S.exp.reduce(function(a,e){return a+ +e.amt},0),net=inc-ex,cats={};
+ S.exp.forEach(function(e){cats[e.cat]=(cats[e.cat]||0)+ +e.amt});
+ var h='<h2>Profit &amp; loss</h2><div class="card"><div class="k">Net profit this month</div><div class="v '+(net<0?'x':'g')+'">'+N(net)+'</div><div class="row m" style="margin-top:8px"><span>Income '+N(inc)+'</span><span>Expenses '+N(ex)+'</span></div></div><h2>Expenses by type</h2><div class="card">',k=Object.keys(cats);
+ h+=k.length?k.map(function(c){return '<div class="row m" style="margin-top:6px"><span>'+esc(c)+'</span><span>'+N(cats[c])+'</span></div><div class="bar"><i style="width:'+Math.round(cats[c]/ex*100)+'%"></i></div>'}).join(""):'<div class="empty">No expenses yet. Tap + Expense.</div>';
+ h+='</div><h2>Expense log</h2>';
+ S.exp.slice().reverse().forEach(function(e){h+='<div class="card row"><div><div class="t">'+esc(e.name)+'</div><div class="m">'+esc(e.cat)+' · '+esc(propName(e.prop))+'</div></div><div style="text-align:right"><div class="t">'+N(e.amt)+'</div><button class="sm x" onclick="del(\'exp\',\''+e.id+'\')">✕</button></div></div>'});
+ return h+'<button class="sm" onclick="report()">Share monthly report</button><button class="pri fab" onclick="addExp()">+ Expense</button>'}
+function addExp(){form("New expense",[["name","What was it for","text"],["cat","Type","sel",["Repairs","Utilities","Security","Taxes & levies","Agent fee","Other"]],["prop","Property","sel2",S.props.map(function(p){return[p.id,p.name]})],["amt","Amount (₦)","number"]],{},function(d){d.id=uid();(S.exp=S.exp||[]).push(d)})}
+function report(){var d=new Date(),p=S.profile||{},occ=S.props.filter(function(x){return x.status=="Occupied"}).length,val=S.props.reduce(function(a,x){return a+ +x.value},0),roll=S.tenants.reduce(function(a,t){return a+ +t.rent},0),inc=S.tenants.filter(function(t){return t.paid}).reduce(function(a,t){return a+ +t.rent},0),ex=(S.exp||[]).reduce(function(a,e){return a+ +e.amt},0);
+ txtModal("Monthly report","AXIS 7 · MONTHLY REPORT\n"+(p.biz||p.name||"")+"\n"+d.toLocaleString("en-GB",{month:"long",year:"numeric"})+"\n\nProperties: "+S.props.length+" ("+occ+" occupied)\nPortfolio value: "+N(val)+"\nRent expected: "+N(roll)+"\nRent collected: "+N(inc)+"\nOutstanding: "+N(roll-inc)+"\nExpenses: "+N(ex)+"\nNET PROFIT: "+N(inc-ex))}
+function me(){var p=S.profile||{};
+ return '<h2>My profile</h2><div class="card" style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;margin:auto;overflow:hidden;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:36px">'+(p.img?'<img src="'+p.img+'" style="width:100%;height:100%;object-fit:cover">':'👤')+'</div><div class="t" style="font-size:18px;margin-top:10px">'+esc(p.name||"Your name")+'</div><div class="m">'+esc(p.biz||"Your business")+'</div><button class="sm pri" style="margin-top:12px" onclick="prof()">Edit profile</button></div>'
+ +'<h2>Backup</h2><div class="card"><div class="m" style="margin-bottom:10px">Your data is saved on this phone. Export a backup to keep it safe or move it to another phone.</div><div class="row"><button class="sm" onclick="exp()">Export backup</button><button class="sm" onclick="imp()">Import backup</button></div></div>'
+ +appcard()}
+function imp(){var i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d&&d.props&&d.tenants&&d.projects){S=d;save();render()}}catch(e){}};r.readAsText(f)};i.click()}
+var TABS=[["home","⌂","Home"],["props","▦","Property"],["ten","☰","Tenants"],["proj","✎","Projects"],["money","₦","Money"],["tools","∑","Tools"],["me","☺","Me"]];
+function nav(){$("nav").innerHTML=TABS.map(function(t){return '<button class="'+(tab==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function propName(id){var p=S.props.find(function(x){return x.id==id});return p?p.name:"Unassigned"}
+function render(){nav();av();var h="";if(tab=="home")h=home();else if(tab=="props")h=props();else if(tab=="ten")h=ten();else if(tab=="proj")h=proj()+team();else if(tab=="money")h=money();else if(tab=="me")h=me();else h=tools();$("app").innerHTML=h;if(tab=="tools")calcRun()}
+function form(title,fields,d,ok){
+ var h='<div class="t" style="font-size:18px">'+title+'</div><form onsubmit="return false">';
+ fields.forEach(function(f){var v=d[f[0]]==null?"":d[f[0]];h+='<label>'+f[1]+'</label>';
+  if(f[2]=="sel")h+='<select name="'+f[0]+'">'+f[3].map(function(o){return '<option'+(o==v?" selected":"")+'>'+o+'</option>'}).join("")+'</select>';
+  else if(f[2]=="sel2")h+='<select name="'+f[0]+'"><option value="">Unassigned</option>'+f[3].map(function(o){return '<option value="'+o[0]+'"'+(o[0]==v?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>';
+  else h+='<input name="'+f[0]+'" type="'+f[2]+'" value="'+esc(v)+'">'});
+ h+='<div class="row" style="margin-top:18px"><button type="button" onclick="closeM()">Cancel</button><button type="button" class="pri" id="sv">Save</button></div></form>';
+ $("sh").innerHTML=h;$("md").classList.add("open");
+ $("sv").onclick=function(){var o={};$("sh").querySelectorAll("input,select").forEach(function(e){o[e.name]=e.type=="number"?(+e.value||0):e.value});
+  if(o.name===""){return}ok(o);save();closeM();render()}}
+function closeM(){$("md").classList.remove("open")}
+$("md").onclick=function(e){if(e.target.id=="md")closeM()};
+var pend=null;
+function del(k,id){if(pend==id){S[k]=S[k].filter(function(x){return x.id!=id});pend=null;save();render()}else{pend=id;var b=event.target;b.textContent="Tap again";setTimeout(function(){pend=null;if(b.isConnected)b.textContent=k=="tenants"?"✕":"Delete"},2500)}}
+var wp=false;function wipe(){if(wp){S={profile:S.profile,props:[],tenants:[],projects:[]};wp=false;save();render()}else{wp=true;event.target.textContent="Tap again to confirm";setTimeout(function(){wp=false;render()},3000)}}
+function exp(){var u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));var a=document.createElement("a");a.href=u;a.download="axis7-backup.json";a.click()}
+function sample(){S={profile:S.profile,exp:[],team:[{id:"m1",name:"Amina Yusuf",role:"Property Manager",phone:""},{id:"m2",name:"Ibrahim Musa",role:"Lead Architect",phone:""},{id:"m3",name:"Grace Dalyop",role:"Accountant",phone:""}],tasks:[{id:"k1",name:"Inspect Rayfield Duplex",who:"m1",due:"2026-12-20",done:false},{id:"k2",name:"Review Villa floor plans",who:"m2",due:"2026-12-18",done:false}],props:[{id:"p1",name:"Rayfield Duplex",addr:"Rayfield, Jos",type:"House",value:85000000,rent:2400000,status:"Occupied"},{id:"p2",name:"Terminus Plaza Unit 4",addr:"Jos North",type:"Commercial",value:42000000,rent:1800000,status:"Occupied"},{id:"p3",name:"Bukuru Plot 12",addr:"Bukuru",type:"Land",value:18000000,rent:0,status:"Vacant"}],tenants:[{id:"t1",name:"Chidi Okafor",phone:"",prop:"p1",rent:2400000,due:1,paid:true},{id:"t2",name:"Hauwa Bello",phone:"",prop:"p2",rent:1800000,due:5,paid:false}],projects:[{id:"j1",name:"Villa Residence",client:"Mr. Danjuma",phase:"Construction",progress:45,budget:60000000,spent:24500000}]};save();render()}
+th.onclick=function(){var r=document.documentElement,c=r.getAttribute("data-theme");r.setAttribute("data-theme",c=="light"||(!c&&!matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")};
+
+render();
+
+</script></body></html>
